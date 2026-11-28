@@ -1,5 +1,13 @@
 package main
 
+import (
+	"log/slog"
+	"os"
+)
+
 func main() {
-	// Bootstrap the application
+	if err := run(); err != nil {
+		slog.Error("application failed", "error", err)
+		os.Exit(1)
+	}
 }
