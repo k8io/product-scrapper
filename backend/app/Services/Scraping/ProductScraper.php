@@ -4,7 +4,9 @@ namespace App\Services\Scraping;
 
 use App\DTOs\ProductData;
 use App\DTOs\ProxyData;
+use App\Enums\AttemptResult;
 use App\Services\Proxy\ProxyClient;
+use Closure;
 use Exception;
 use GuzzleHttp\Client;
 use GuzzleHttp\Exception\NetworkException;
@@ -30,7 +32,7 @@ class ProductScraper
         #[Config('scraping.max_attempts')] private readonly int $maxAttempts,
     ) {}
 
-    public function scrape(string $url): ProductData
+    public function scrape(string $url, ?Closure $onAttempt = null): ProductData
     {
         for ($attempt = 1; $attempt <= $this->maxAttempts; $attempt++) {
             $proxy = $this->proxyClient->acquire();
@@ -55,25 +57,33 @@ class ProductScraper
                     ],
                 ]);
             } catch (NetworkException|ResponseTransferException $exception) {
+                $onAttempt?->__invoke($attempt, $proxy->url, AttemptResult::ConnectionFailed);
                 $this->reportFailedProxy($proxy, $exception);
 
                 continue;
             }
 
             if ($response->getStatusCode() !== 200) {
-                throw new RuntimeException("Product page responded with HTTP {$response->getStatusCode()}.");
+                $onAttempt?->__invoke($attempt, $proxy->url, AttemptResult::HttpError);
+
+                continue;
             }
 
             $html = (string) $response->getBody();
 
             if (str_contains($html, 'validateCaptcha')) {
-                throw new RuntimeException('Amazon returned a CAPTCHA page for this proxy.');
+                $onAttempt?->__invoke($attempt, $proxy->url, AttemptResult::Captcha);
+
+                continue;
             }
 
-            return $this->parser->parse($html);
+            $product = $this->parser->parse($html);
+            $onAttempt?->__invoke($attempt, $proxy->url, AttemptResult::Success);
+
+            return $product;
         }
 
-        throw new RuntimeException("Failed to fetch the product page after {$this->maxAttempts} attempts.");
+        throw new RuntimeException("Failed to fetch the product page after {$this->maxAttempts} attempts");
     }
 
     private function reportFailedProxy(ProxyData $proxy, Exception $exception): void

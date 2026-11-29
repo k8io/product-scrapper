@@ -4,6 +4,7 @@ namespace App\Actions\Products;
 
 use App\Models\Product;
 use App\Services\Scraping\ProductScraper;
+use Closure;
 
 class ScrapeProductAction
 {
@@ -11,9 +12,9 @@ class ScrapeProductAction
         private readonly ProductScraper $scraper,
     ) {}
 
-    public function execute(string $url): Product
+    public function execute(string $url, ?Closure $onAttempt = null): Product
     {
-        $data = $this->scraper->scrape($url);
+        $data = $this->scraper->scrape($url, $onAttempt);
         $hash = hash('sha256', $url);
 
         Product::upsert([

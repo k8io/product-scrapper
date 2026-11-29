@@ -3,6 +3,7 @@
 namespace App\Console\Commands;
 
 use App\Actions\Products\ScrapeProductAction;
+use App\Enums\AttemptResult;
 use Exception;
 use Illuminate\Console\Attributes\Description;
 use Illuminate\Console\Attributes\Signature;
@@ -18,7 +19,7 @@ class ScrapeProductCommand extends Command
 
         foreach ($this->argument('urls') as $url) {
             try {
-                $product = $scrapeProduct->execute($url);
+                $product = $scrapeProduct->execute($url, $this->printAttempt(...));
 
                 $this->info("#{$product->id} {$product->title} — {$product->price}");
             } catch (Exception $exception) {
@@ -29,5 +30,17 @@ class ScrapeProductCommand extends Command
         }
 
         return $failed === 0 ? self::SUCCESS : self::FAILURE;
+    }
+
+    private function printAttempt(int $attempt, string $proxyUrl, AttemptResult $result): void
+    {
+        $this->line(sprintf(
+            '<fg=gray>[%02d/%02d]</>  <fg=cyan>%-30s</>  <fg=%s>%s</>',
+            $attempt,
+            config('scraping.max_attempts'),
+            $proxyUrl,
+            $result->color(),
+            $result->value,
+        ));
     }
 }
