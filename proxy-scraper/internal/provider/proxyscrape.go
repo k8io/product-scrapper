@@ -15,7 +15,7 @@ import (
 
 const (
 	maxResponseSize = 8 << 20
-	pageSize        = 100
+	pageSize        = 500
 	maxPages        = 5
 )
 

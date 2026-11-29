@@ -1,6 +1,6 @@
 <?php
 
-use Illuminate\Http\Request;
+use App\Http\Controllers\ProductController;
 use Illuminate\Support\Facades\Route;
 
-// TODO: Implement API Routes
+Route::get('/products', [ProductController::class, 'index']);
