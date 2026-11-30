@@ -83,8 +83,8 @@ The values of $p$ are **not measured**: they show how the attempt limit changes 
 erDiagram
     PRODUCTS {
         bigint id PK
-        varchar source_url
-        char source_hash UK "SHA-256 of source_url"
+        varchar source_url "https://www.amazon.com/dp/ASIN"
+        char source_hash UK "SHA-256 of canonical URL"
         varchar title
         decimal price "DECIMAL(12,2), USD"
         varchar image_url "nullable"
@@ -97,7 +97,7 @@ erDiagram
 \mathrm{source\_hash} = \operatorname{SHA256}(\mathrm{source\_url})
 ```
 
-Scraping the same URL again hits the unique index, so `upsert` updates the row instead of creating a duplicate. Prices are stored as `DECIMAL`, never as floats.
+Product links are first reduced to `https://www.amazon.com/dp/<ASIN>`, so different links to the same product share one hash. Scraping it again hits the unique index, so `upsert` updates the row instead of creating a duplicate. Prices are stored as `DECIMAL`, never as floats.
 
 ## Run with Docker
 
@@ -109,7 +109,7 @@ docker compose run --rm --no-deps backend php artisan key:generate --show
 docker compose up -d --build
 ```
 
-Open http://localhost:3000. Migrations run automatically when the backend starts.
+Open http://localhost:3000/products. Migrations run automatically when the backend starts.
 
 ## Scrape products
 
