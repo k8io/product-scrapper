@@ -1,0 +1,102 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="830" viewBox="0 0 1100 830" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">
+  <defs>
+    <marker id="gray" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#a1a1aa"/></marker>
+    <marker id="red" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#f87171"/></marker>
+    <marker id="green" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#4ade80"/></marker>
+  </defs>
+
+  <rect width="1100" height="830" rx="16" fill="#0a0a0a"/>
+  <text x="550" y="44" fill="#a1a1aa" font-size="15" letter-spacing="4" text-anchor="middle">HOW A SCRAPE WORKS</text>
+
+  <!-- lifelines -->
+  <g stroke="#27272a" stroke-width="1.5" stroke-dasharray="4 5">
+    <line x1="110" y1="120" x2="110" y2="800"/>
+    <line x1="285" y1="120" x2="285" y2="800"/>
+    <line x1="460" y1="120" x2="460" y2="800"/>
+    <line x1="635" y1="120" x2="635" y2="800"/>
+    <line x1="810" y1="120" x2="810" y2="800"/>
+    <line x1="985" y1="120" x2="985" y2="800"/>
+  </g>
+
+  <!-- participants -->
+  <g fill="#161616" stroke="#3f3f46" stroke-width="1.5">
+    <rect x="35" y="70" width="150" height="50" rx="10"/>
+    <rect x="210" y="70" width="150" height="50" rx="10"/>
+    <rect x="385" y="70" width="150" height="50" rx="10"/>
+    <rect x="560" y="70" width="150" height="50" rx="10"/>
+    <rect x="735" y="70" width="150" height="50" rx="10" fill="#111111" stroke-dasharray="5 4"/>
+    <rect x="910" y="70" width="150" height="50" rx="10"/>
+  </g>
+  <g font-size="12" font-weight="700" text-anchor="middle">
+    <text x="110" y="92" fill="#e4e4e7">products:scrape</text>
+    <text x="285" y="92" fill="#e4e4e7">ScrapeProductAction</text>
+    <text x="460" y="92" fill="#e4e4e7">ProductScraper</text>
+    <text x="635" y="92" fill="#22d3ee">proxy-scraper</text>
+    <text x="810" y="92" fill="#facc15">amazon.com</text>
+    <text x="985" y="92" fill="#60a5fa">MySQL</text>
+  </g>
+  <g font-size="10" fill="#71717a" text-anchor="middle">
+    <text x="110" y="109">artisan command</text>
+    <text x="285" y="109">action</text>
+    <text x="460" y="109">service</text>
+    <text x="635" y="109">Go · :8080</text>
+    <text x="810" y="109">external</text>
+    <text x="985" y="109">products</text>
+  </g>
+
+  <!-- loop frame -->
+  <rect x="200" y="222" width="690" height="446" rx="6" fill="none" stroke="#3f3f46" stroke-width="1.5"/>
+  <path d="M 200 228 Q 200 222 206 222 H 262 V 236 L 254 244 H 200 Z" fill="#27272a"/>
+  <text x="212" y="237" fill="#facc15" font-size="11" font-weight="700">loop</text>
+  <text x="274" y="237" fill="#a1a1aa" font-size="11">[ up to SCRAPING_MAX_ATTEMPTS ]</text>
+
+  <!-- alt frame -->
+  <rect x="215" y="384" width="660" height="268" rx="6" fill="none" stroke="#3f3f46" stroke-width="1.5"/>
+  <path d="M 215 390 Q 215 384 221 384 H 262 V 398 L 254 406 H 215 Z" fill="#27272a"/>
+  <text x="227" y="399" fill="#facc15" font-size="11" font-weight="700">alt</text>
+  <text x="274" y="399" fill="#a1a1aa" font-size="11">[ connection failed / timeout / bad TLS ]</text>
+  <line x1="215" y1="492" x2="875" y2="492" stroke="#3f3f46" stroke-width="1.5" stroke-dasharray="6 5"/>
+  <text x="228" y="510" fill="#a1a1aa" font-size="11">[ HTTP ≠ 200 or CAPTCHA ]</text>
+  <line x1="215" y1="562" x2="875" y2="562" stroke="#3f3f46" stroke-width="1.5" stroke-dasharray="6 5"/>
+  <text x="228" y="580" fill="#a1a1aa" font-size="11">[ HTTP 200 ]</text>
+
+  <!-- messages -->
+  <g fill="none" stroke-width="1.5">
+    <line x1="110" y1="160" x2="283" y2="160" stroke="#a1a1aa" marker-end="url(#gray)"/>
+    <line x1="285" y1="200" x2="458" y2="200" stroke="#a1a1aa" marker-end="url(#gray)"/>
+    <line x1="460" y1="270" x2="633" y2="270" stroke="#a1a1aa" marker-end="url(#gray)"/>
+    <line x1="635" y1="310" x2="462" y2="310" stroke="#a1a1aa" stroke-dasharray="5 4" marker-end="url(#gray)"/>
+    <line x1="460" y1="350" x2="808" y2="350" stroke="#a1a1aa" marker-end="url(#gray)"/>
+    <line x1="460" y1="428" x2="633" y2="428" stroke="#f87171" marker-end="url(#red)"/>
+    <path d="M 460 596 H 500 V 616 H 462" stroke="#a1a1aa" marker-end="url(#gray)"/>
+    <line x1="460" y1="636" x2="287" y2="636" stroke="#4ade80" stroke-dasharray="5 4" marker-end="url(#green)"/>
+    <line x1="285" y1="740" x2="983" y2="740" stroke="#a1a1aa" marker-end="url(#gray)"/>
+    <line x1="285" y1="780" x2="112" y2="780" stroke="#a1a1aa" stroke-dasharray="5 4" marker-end="url(#gray)"/>
+  </g>
+
+  <!-- notes -->
+  <rect x="560" y="444" width="150" height="26" rx="6" fill="#1c1010" stroke="#7f1d1d"/>
+  <text x="635" y="461" fill="#f87171" font-size="11" text-anchor="middle">cooldown 5 min</text>
+  <rect x="365" y="520" width="190" height="26" rx="6" fill="#161616" stroke="#3f3f46"/>
+  <text x="460" y="537" fill="#d4d4d8" font-size="11" text-anchor="middle">next proxy, no report</text>
+  <rect x="340" y="686" width="240" height="26" rx="6" fill="#1c1010" stroke="#7f1d1d"/>
+  <text x="460" y="703" fill="#f87171" font-size="11" text-anchor="middle">all attempts used → error</text>
+
+  <!-- message labels (halo hides lifelines behind text) -->
+  <g font-size="11" fill="#d4d4d8" text-anchor="middle" stroke="#0a0a0a" stroke-width="5" stroke-linejoin="round" paint-order="stroke">
+    <text x="197" y="151">execute(url)</text>
+    <text x="372" y="191">scrape(url)</text>
+    <text x="547" y="261">POST /api/proxies/acquire</text>
+    <text x="547" y="301">200 { id, url }</text>
+    <text x="635" y="341">GET url via proxy</text>
+    <text x="635" y="367" fill="#71717a" font-size="10">random User-Agent · USD cookie</text>
+    <text x="547" y="419" fill="#f87171">POST /api/proxies/report</text>
+    <text x="372" y="627" fill="#4ade80">ProductData</text>
+    <text x="635" y="731">upsert by source_hash</text>
+    <text x="197" y="771">Product</text>
+  </g>
+  <g font-size="11" stroke="#0a0a0a" stroke-width="5" stroke-linejoin="round" paint-order="stroke">
+    <text x="647" y="314" fill="#f87171">503 → error</text>
+    <text x="512" y="610" fill="#d4d4d8">ProductParser: title, price, image</text>
+  </g>
+</svg>

@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="980" height="380" viewBox="0 0 980 380" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">
+  <defs>
+    <marker id="gray" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#71717a"/></marker>
+    <marker id="red" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#f87171"/></marker>
+    <marker id="green" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#4ade80"/></marker>
+  </defs>
+
+  <rect width="980" height="380" rx="16" fill="#0a0a0a"/>
+  <text x="490" y="48" fill="#a1a1aa" font-size="15" letter-spacing="4" text-anchor="middle">PROXY LIFECYCLE</text>
+
+  <!-- start -->
+  <circle cx="120" cy="200" r="9" fill="#a1a1aa"/>
+
+  <!-- states -->
+  <rect x="260" y="170" width="200" height="60" rx="12" fill="#0f2416" stroke="#4ade80" stroke-width="2"/>
+  <text x="360" y="197" fill="#4ade80" font-size="14" font-weight="700" text-anchor="middle">Available</text>
+  <text x="360" y="215" fill="#86efac" font-size="11" text-anchor="middle">can be acquired</text>
+
+  <rect x="680" y="170" width="200" height="60" rx="12" fill="#1c1010" stroke="#7f1d1d" stroke-width="2" stroke-dasharray="6 5"/>
+  <text x="780" y="197" fill="#f87171" font-size="14" font-weight="700" text-anchor="middle">Cooldown</text>
+  <text x="780" y="215" fill="#f87171" font-size="11" text-anchor="middle" opacity="0.8">skipped by acquire</text>
+  <text x="780" y="152" fill="#71717a" font-size="11" text-anchor="middle">all in cooldown → acquire returns 503</text>
+
+  <!-- end -->
+  <circle cx="570" cy="310" r="12" fill="none" stroke="#a1a1aa" stroke-width="2"/>
+  <circle cx="570" cy="310" r="6" fill="#a1a1aa"/>
+
+  <!-- transitions -->
+  <g fill="none" stroke-width="1.5">
+    <line x1="129" y1="200" x2="258" y2="200" stroke="#71717a" marker-end="url(#gray)"/>
+    <path d="M 330 170 C 330 110, 390 110, 390 168" stroke="#4ade80" marker-end="url(#green)"/>
+    <line x1="460" y1="188" x2="678" y2="188" stroke="#f87171" marker-end="url(#red)"/>
+    <line x1="680" y1="212" x2="462" y2="212" stroke="#4ade80" marker-end="url(#green)"/>
+    <path d="M 360 230 V 300 Q 360 310 370 310 H 556" stroke="#71717a" stroke-dasharray="4 4" marker-end="url(#gray)"/>
+    <path d="M 780 230 V 300 Q 780 310 770 310 H 584" stroke="#71717a" stroke-dasharray="4 4" marker-end="url(#gray)"/>
+  </g>
+
+  <!-- labels -->
+  <g font-size="11" text-anchor="middle">
+    <text x="194" y="190" fill="#a1a1aa">refresh adds proxy</text>
+    <text x="360" y="104" fill="#4ade80">acquire · round robin</text>
+    <text x="570" y="178" fill="#f87171">report · connection failed</text>
+    <text x="570" y="230" fill="#4ade80">5 min passed</text>
+    <text x="570" y="346" fill="#71717a">missing from next refresh</text>
+  </g>
+</svg>

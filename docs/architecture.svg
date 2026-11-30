@@ -1,0 +1,74 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1160" height="514" viewBox="0 0 1160 514" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">
+  <defs>
+    <marker id="gray" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#71717a"/></marker>
+    <marker id="blue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#60a5fa"/></marker>
+    <marker id="green" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#4ade80"/></marker>
+  </defs>
+
+  <rect width="1160" height="514" rx="16" fill="#0a0a0a"/>
+  <text x="580" y="44" fill="#a1a1aa" font-size="15" letter-spacing="4" text-anchor="middle">ARCHITECTURE</text>
+
+  <!-- docker compose group -->
+  <rect x="300" y="70" width="530" height="414" rx="14" fill="#0f0f0f" stroke="#27272a" stroke-width="1.5" stroke-dasharray="6 5"/>
+  <text x="318" y="94" fill="#52525b" font-size="11" letter-spacing="3">DOCKER COMPOSE</text>
+
+  <!-- actors -->
+  <rect x="40" y="110" width="160" height="64" rx="32" fill="#161616" stroke="#3f3f46" stroke-width="1.5"/>
+  <text x="120" y="138" fill="#e4e4e7" font-size="13" font-weight="700" text-anchor="middle">Browser</text>
+  <text x="120" y="158" fill="#71717a" font-size="11" text-anchor="middle">localhost:3000</text>
+
+  <rect x="40" y="250" width="160" height="64" rx="32" fill="#161616" stroke="#3f3f46" stroke-width="1.5"/>
+  <text x="120" y="278" fill="#e4e4e7" font-size="13" font-weight="700" text-anchor="middle">Developer</text>
+  <text x="120" y="298" fill="#71717a" font-size="11" text-anchor="middle">products:scrape</text>
+
+  <!-- services -->
+  <rect x="330" y="110" width="170" height="64" rx="10" fill="#161616" stroke="#262626" stroke-width="1.5"/>
+  <text x="415" y="138" fill="#e4e4e7" font-size="13" font-weight="700" text-anchor="middle">frontend</text>
+  <text x="415" y="158" fill="#71717a" font-size="11" text-anchor="middle">Next.js · :3000</text>
+
+  <rect x="330" y="250" width="170" height="64" rx="10" fill="#161616" stroke="#3f3f46" stroke-width="1.5"/>
+  <text x="415" y="278" fill="#f87171" font-size="13" font-weight="700" text-anchor="middle">backend</text>
+  <text x="415" y="298" fill="#71717a" font-size="11" text-anchor="middle">Laravel · :8000</text>
+
+  <rect x="330" y="390" width="170" height="64" rx="10" fill="#161616" stroke="#262626" stroke-width="1.5"/>
+  <text x="415" y="418" fill="#60a5fa" font-size="13" font-weight="700" text-anchor="middle">mysql</text>
+  <text x="415" y="438" fill="#71717a" font-size="11" text-anchor="middle">MySQL 8.4 · products</text>
+
+  <rect x="630" y="250" width="170" height="64" rx="10" fill="#161616" stroke="#262626" stroke-width="1.5"/>
+  <text x="715" y="278" fill="#22d3ee" font-size="13" font-weight="700" text-anchor="middle">proxy-scraper</text>
+  <text x="715" y="298" fill="#71717a" font-size="11" text-anchor="middle">Go · :8080</text>
+
+  <!-- external -->
+  <rect x="960" y="250" width="160" height="64" rx="10" fill="#111111" stroke="#3f3f46" stroke-width="1.5" stroke-dasharray="5 4"/>
+  <text x="1040" y="278" fill="#a1a1aa" font-size="13" font-weight="700" text-anchor="middle">ProxyScrape</text>
+  <text x="1040" y="298" fill="#71717a" font-size="11" text-anchor="middle">free proxy list</text>
+
+  <rect x="960" y="390" width="160" height="64" rx="10" fill="#111111" stroke="#3f3f46" stroke-width="1.5" stroke-dasharray="5 4"/>
+  <text x="1040" y="418" fill="#facc15" font-size="13" font-weight="700" text-anchor="middle">amazon.com</text>
+  <text x="1040" y="438" fill="#71717a" font-size="11" text-anchor="middle">/dp/&lt;ASIN&gt;</text>
+
+  <!-- arrows -->
+  <g fill="none" stroke-width="1.5">
+    <line x1="200" y1="142" x2="328" y2="142" stroke="#71717a" stroke-dasharray="4 4" marker-end="url(#gray)"/>
+    <line x1="200" y1="282" x2="328" y2="282" stroke="#71717a" marker-end="url(#gray)"/>
+    <line x1="415" y1="174" x2="415" y2="248" stroke="#60a5fa" marker-end="url(#blue)"/>
+    <line x1="500" y1="270" x2="628" y2="270" stroke="#71717a" marker-end="url(#gray)"/>
+    <line x1="800" y1="282" x2="958" y2="282" stroke="#71717a" marker-end="url(#gray)"/>
+    <line x1="415" y1="314" x2="415" y2="388" stroke="#71717a" marker-end="url(#gray)"/>
+    <path d="M 500 294 H 555 Q 565 294 565 304 V 412 Q 565 422 575 422 H 958" stroke="#4ade80" stroke-width="2.5" marker-end="url(#green)"/>
+  </g>
+
+  <!-- arrow labels -->
+  <g font-size="11" text-anchor="middle" fill="#a1a1aa">
+    <text x="250" y="132">open page</text>
+    <text x="250" y="272">artisan</text>
+    <text x="565" y="260">acquire / report</text>
+    <text x="895" y="272">refresh · 1 min</text>
+    <text x="715" y="412" fill="#4ade80">HTTPS via free proxy</text>
+  </g>
+  <g font-size="11" fill="#a1a1aa">
+    <text x="427" y="208" fill="#60a5fa">GET /api/products</text>
+    <text x="427" y="223" fill="#60a5fa">every 30 s</text>
+    <text x="427" y="356">upsert / select</text>
+  </g>
+</svg>
